@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字体子集压缩工具</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>字体子集压缩工具</h1>
+    <p>上传字体，选择保留范围，一键生成子集并下载。</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}<div>{{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/subset" method="post" enctype="multipart/form-data" class="card">
+      <label class="block">
+        <span>上传字体文件（支持：ttf / otf / woff / woff2）：</span>
+        <input type="file" name="fontfile" required>
+      </label>
+
+      <fieldset class="block">
+        <legend>模式</legend>
+        <label><input type="radio" name="mode" value="common" checked> 基于 3500 常用字 + 英文/数字/符号</label>
+        <label><input type="radio" name="mode" value="corpus"> 基于自定义文本（精确子集）</label>
+      </fieldset>
+
+      <div class="block">
+        <label><input type="checkbox" name="include_ascii" checked> 保留 ASCII 英文与数字及标点</label><br>
+        <label><input type="checkbox" name="include_cjk_punct" checked> 保留 CJK 常用标点（含全角逗号、句号等）</label><br>
+        <label><input type="checkbox" name="include_fullwidth"> 保留全角字母与数字</label>
+      </div>
+
+      <div class="block">
+        <label class="block">
+          <span>自定义文本（仅在“自定义文本”模式下使用）：</span>
+          <textarea name="corpus_text" rows="6" placeholder="将你的实际页面文案粘贴到这里，以获得更小的子集体积"></textarea>
+        </label>
+      </div>
+
+      <button type="submit" class="btn">开始压缩</button>
+    </form>
+  </div>
+</body>
+</html>

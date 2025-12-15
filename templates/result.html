@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>压缩完成</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>压缩完成</h1>
+    <div class="card">
+      <p><strong>输入字体：</strong> {{ input_name }}</p>
+      <p><strong>输出字体：</strong> {{ output_name }}</p>
+      <p><strong>字形数：</strong> {{ in_num }} → {{ out_num }}</p>
+      <p><strong>体积：</strong> {{ (in_size/1024/1024)|round(2) }}MB → {{ (out_size/1024/1024)|round(2) }}MB</p>
+      <a class="btn" href="{{ url_for('download', filename=output_name) }}">下载子集字体</a>
+      <a class="btn secondary" href="{{ url_for('index') }}">返回继续处理</a>
+    </div>
+  </div>
+</body>
+</html>
